@@ -1,3 +1,5 @@
+> **PCブラウザ推奨のお知らせ**  
+> この体験サイトは解説とコードエディタを並べて操作するため、パソコン（PC）のブラウザでのご利用を推奨しています。スマートフォンから開いている場合は、ぜひ後ほどPCからお試しください。
 # 第1章：このサイトについて
 
 ## 1.1 研究実験の概要と目的
@@ -30,91 +32,3 @@ JapEng は、**日本語の自然な語順・記号** と **英語のプログ�
 2. **変数の不変性**：一度宣言した変数への再代入はできません（計算結果は新しい変数に格納します）。
 3. **GUI 描画の制限**：ウィンドウを開く `gui` モジュールはデスクトップ版専用のため無効化されています。
 
-import Queue;
-import Random;
-
-chars: String = "abcdefghijklmnopqrstuvwxyz ";
-targetStr: String = "hi";
-
-toIndexList: Function = [
-    arg str: String;
-    ret List<Integer>;
-    result: List<Integer>;
-    str.each [
-        arg sIdx: Integer, sCh: String;
-        chars.each [
-            arg cIdx: Integer, cCh: String;
-            if (sCh == cCh) [
-                result.push(cIdx);
-            ];
-        ];
-    ];
-    return result;
-];
-
-isExactMatch: Function = [
-    arg q: Queue<Integer>, target: List<Integer>;
-    ret Boolean;
-    matched: Boolean = true;
-    target.each [
-        arg idx: Integer, expected: Integer;
-        if (q.peek(idx) != expected) [
-            matched = false;
-        ];
-    ];
-    return matched;
-];
-
-randomCharIndex: Function = [
-    ret Integer;
-    idx: Integer = Random.randint(0, chars.length - 1);
-    chars[idx].print;
-    return idx;
-];
-
-target: List<Integer> = toIndexList(targetStr);
-
-base: Integer = 31;
-mod: Integer = 1000000007;
-
-targetHash: Integer = 0;
-power: Integer = 1;
-
-target.each [
-    arg idx: Integer, code: Integer;
-    targetHash = (targetHash * base + code) % mod;
-    if (idx < target.length - 1) [
-        power = (power * base) % mod;
-    ];
-];
-
-q: Queue<Integer> = Queue<Integer>(8);
-currentHash: Integer = 0;
-
-target.length.repeat [
-    code: Integer = randomCharIndex();
-    q.push(code);
-    currentHash = (currentHash * base + code) % mod;
-];
-
-steps: Integer = 0;
-repeat (true) [
-    steps += 1;
-
-    if (currentHash == targetHash) [
-        if (isExactMatch(q, target)) [
-            break;
-        ];
-    ];
-
-    oldCode: Integer = q.pop;
-    newCode: Integer = randomCharIndex();
-    q.push(newCode);
-
-    currentHash = (currentHash - (oldCode * power) % mod + mod) % mod;
-    currentHash = (currentHash * base + newCode) % mod;
-];
-
-"".println;
-"完成! 試行回数: {steps}回".println;
-return 0;
