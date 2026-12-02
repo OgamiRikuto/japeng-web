@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JapEng 体験後アンケート</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .card.header-card {
+      border-top: 6px solid var(--primary);
+    }
+    .card.is-hidden {
+      display: none;
+    }
+    .card.has-error {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .req-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--danger);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .req-badge.is-hidden {
+      display: none;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .options label:hover {
+      background: #f8fafc;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+    .card.has-error .error-msg {
+      display: block;
+    }
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    .submit-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .done-box {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+    }
+    .q-desc {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+    .card.material-card {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+    }
+    .card.material-card.is-hidden {
+      display: none !important;
+    }
+    .material-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .material-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header-card">
+      <h1>JapEng 体験サイト 事後アンケート</h1>
+      <p style="margin:0; color:var(--muted); font-size:14px;">
+        体験サイトをご利用いただきありがとうございます。実際に操作してみた感想をお聞かせください（回答内容は研究目的のみに使用します）。
+      </p>
+    </div>
+
+    <form id="survey-form" novalidate>
+      <!-- =========================================
+           設問1（追跡用・メインアンケートと共通）
+           ========================================= -->
+      <div class="card question-card">
+        <div class="q-title">
+          <span>プログラミングの経験はありますか？</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="experience" value="yes" required /> ある（他の言語を書いたことがある）</label>
+          <label><input type="radio" name="experience" value="no" required /> ない（今回が初めて・ほぼ初めて）</label>
+        </div>
+        <div class="error-msg">※ この項目は必須です。選択してください。</div>
+      </div>
+
+      <!-- =========================================
+           設問2（追跡用・Q1で「ある(yes)」のときだけ表示＆必須）
+           ========================================= -->
+      <div class="card question-card" data-show-if="experience=yes" data-required-if="experience=yes">
+        <div class="q-title">
+          <span>普段よく使うプログラミング言語を教えてください</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <input type="text" name="used_languages" placeholder="例: Python, C, Java" />
+        <div class="error-msg">※ 経験がある場合は入力が必須です。</div>
+      </div>
+
+      <!-- =========================================
+           ▼ ここから下に体験後アンケートの設問を追加・編集
+           ========================================= -->
+      <div class="card question-card">
+        <div class="q-title">
+          <span>体験サイトではどの学習コースを試しましたか？（複数選択可）</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" name="tried_courses" value="beginner" required /> 初心者向け（日本語）</label>
+          <label><input type="checkbox" name="tried_courses" value="exp-ja" required /> 経験者：日本語構文</label>
+          <label><input type="checkbox" name="tried_courses" value="exp-en" required /> 経験者：英語構文</label>
+          <label><input type="checkbox" name="tried_courses" value="exp-dual" required /> 経験者：日英バイリンガル</label>
+        </div>
+        <div class="error-msg">※ 1つ以上選択してください。</div>
+      </div>
+
+      <div class="card question-card">
+        <div class="q-title">
+          <span>実際にコードを書いて実行してみた感想・使いやすさはいかがでしたか？</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="site_usability" value="5" required /> とても使いやすかった</label>
+          <label><input type="radio" name="site_usability" value="4" required /> やや使いやすかった</label>
+          <label><input type="radio" name="site_usability" value="3" required /> どちらともいえない</label>
+          <label><input type="radio" name="site_usability" value="2" required /> やや使いにくかった</label>
+          <label><input type="radio" name="site_usability" value="1" required /> 使いにくかった</label>
+        </div>
+        <div class="error-msg">※ 選択してください。</div>
+      </div>
+
+      <div class="card question-card">
+        <div class="q-title">
+          <span>体験サイトや JapEng の言語機能について、感想や改善点があればご自由にお書きください</span>
+        </div>
+        <textarea name="free_comment" placeholder="自由にお書きください（任意）"></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">回答を送信する</button>
+    </form>
+
+    <!-- 送信完了画面 -->
+    <div id="done-box" class="card done-box">
+      <h2>ご協力ありがとうございました！</h2>
+      <p style="color:var(--muted); margin-bottom:20px;">
+        体験後アンケートが正常に送信されました。すべてのアンケートは以上で終了です。
+      </p>
+      <a href="./index.html" style="color:var(--primary); font-size:14px;">← 体験サイトトップへ戻る</a>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbyA0BL3u4gmEVcQ3rLJPPQmvxc8OM08P8P9w7NACYvL2im7lCXTyo_l8bjH0ODyEPD-/exec";
+
+    const form = document.getElementById("survey-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const doneBox = document.getElementById("done-box");
+
+    // URLパラメータまたは localStorage から合言葉を取得・保持
+    const urlParams = new URLSearchParams(window.location.search);
+    const savedAccessKey = urlParams.get("key") || localStorage.getItem("japeng_access_key") || "";
+    if (savedAccessKey) {
+      localStorage.setItem("japeng_access_key", savedAccessKey);
+    }
+
+    function getFieldValues(name) {
+      const inputs = form.querySelectorAll(`[name="${name}"]`);
+      if (inputs.length === 0) return [];
+      const first = inputs[0];
+
+      if (first.type === "radio" || first.type === "checkbox") {
+        return Array.from(inputs).filter((el) => el.checked).map((el) => el.value);
+      }
+      const val = first.value.trim();
+      return val ? [val] : [];
+    }
+
+    function checkCondition(condStr) {
+      if (!condStr) return true;
+      const [targetName, expectedRaw] = condStr.split("=");
+      if (!expectedRaw) return true;
+      const expectedList = expectedRaw.split(",").map((s) => s.trim());
+      const actualList = getFieldValues(targetName.trim());
+      return actualList.some((v) => expectedList.includes(v));
+    }
+
+    function updateFormState() {
+      document.querySelectorAll(".material-card").forEach((card) => {
+        const isVisible = checkCondition(card.dataset.showIf);
+        card.classList.toggle("is-hidden", !isVisible);
+      });
+
+      let visibleCount = 0;
+
+      document.querySelectorAll(".question-card").forEach((card) => {
+        const showCond = card.dataset.showIf;
+        const reqCond = card.dataset.requiredIf;
+        const badge = card.querySelector(".req-badge");
+        const inputs = card.querySelectorAll("input, textarea, select");
+        const titleSpan = card.querySelector(".q-title span:first-child");
+
+        if (titleSpan && !titleSpan.dataset.baseText) {
+          titleSpan.dataset.baseText = titleSpan.textContent.replace(/^Q[0-9０-９]+[\.．:：\s]*/, "");
+        }
+
+        const isVisible = checkCondition(showCond);
+        card.classList.toggle("is-hidden", !isVisible);
+
+        if (!isVisible) {
+          card.classList.remove("has-error");
+          inputs.forEach((el) => {
+            if (el.type === "radio" || el.type === "checkbox") el.checked = false;
+            else el.value = "";
+          });
+        }
+
+        let isRequired = false;
+        if (isVisible) {
+          if (reqCond) {
+            isRequired = checkCondition(reqCond);
+          } else {
+            isRequired = Array.from(inputs).some((el) => el.hasAttribute("data-base-required"));
+          }
+        }
+
+        inputs.forEach((el) => {
+          el.required = isRequired;
+        });
+        if (badge) {
+          badge.classList.toggle("is-hidden", !isRequired);
+        }
+
+        if (isVisible) {
+          visibleCount++;
+          if (titleSpan) {
+            titleSpan.textContent = `Q${visibleCount}. ${titleSpan.dataset.baseText}`;
+          }
+        }
+      });
+    }
+
+    form.querySelectorAll("[required]").forEach((el) => {
+      el.setAttribute("data-base-required", "true");
+    });
+
+    form.addEventListener("change", updateFormState);
+    form.addEventListener("input", updateFormState);
+    updateFormState();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      let firstErrorCard = null;
+      document.querySelectorAll(".question-card").forEach((card) => {
+        if (card.classList.contains("is-hidden")) return;
+        const inputs = Array.from(card.querySelectorAll("input, textarea, select"));
+        const isReq = inputs.some((el) => el.required);
+        if (!isReq) {
+          card.classList.remove("has-error");
+          return;
+        }
+
+        const name = inputs[0]?.name;
+        const values = name ? getFieldValues(name) : [];
+        const ok = values.length > 0;
+        card.classList.toggle("has-error", !ok);
+        if (!ok && !firstErrorCard) {
+          firstErrorCard = card;
+        }
+      });
+
+      if (firstErrorCard) {
+        firstErrorCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const payload = {
+        access_key: savedAccessKey,
+        survey_type: "after_experience",
+        submitted_at: new Date().toLocaleString("ja-JP")
+      };
+      new FormData(form).forEach((value, key) => {
+        if (payload[key]) {
+          payload[key] = [].concat(payload[key], value).join(", ");
+        } else {
+          payload[key] = value;
+        }
+      });
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送信中...";
+
+      try {
+        await fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        form.style.display = "none";
+        doneBox.style.display = "block";
+      } catch (err) {
+        alert("送信に失敗しました。通信環境を確認してもう一度お試しください。");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "回答を送信する";
+      }
+    });
+  </script>
+</body>
+</html>
