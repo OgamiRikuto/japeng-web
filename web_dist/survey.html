@@ -299,7 +299,63 @@
       </div>
 
       <div class="card material-card">
-        <span class="material-badge">コード比較 1</span>
+        <sapn class="material-badge">コード1</sapn>
+        <div class="material-title">条件分岐を用いたプログラム</div>
+        <div class="q-desc">以下のコードを見て、次の設問にお答えください。</div>
+
+        <div class="q-code">
+            <div class="q-code-header">出力は...?</div>
+            <pre>数字: 整数型 = 10。
+もし (数字 &lt; 0) なら『
+    「数字は負の数です。」を出力。
+』またもし (数字 &gt; 0) なら 『
+    「数字は正の数です。」を出力。
+』その他なら 『
+    「数字は0です。」を出力。
+』。</pre>
+        </div>
+    </div>
+
+    <div class="card question-card">
+        <div class="q-title">
+          <span>上記のプログラムを実行すると、画面に何が出力されると思いますか?</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="program_result" value="1" required /> 数字は負の数です。</label>
+          <label><input type="radio" name="program_result" value="2" required /> 数字は正の数です。</label>
+          <label><input type="radio" name="program_result" value="3" required /> 数字は0です。</label>
+          <label><input type="radio" name="program_result" value="4" required /> 何も出力されない</label>
+          <label><input type="radio" name="program_result" value="5" required /> わからない</label>
+        </div>
+        <div class="error-msg">※ 選択してください。</div>
+    </div>
+
+    <div class="card question-card">
+        <div class="q-title">
+          <span>上記のプログラムは直感的に理解しやすかったですか?</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="program_understand" value="1" required /> 全く理解できない</label>
+          <label><input type="radio" name="program_understand" value="2" required /> あまり理解できない</label>
+          <label><input type="radio" name="program_understand" value="3" required /> どちらともいえない</label>
+          <label><input type="radio" name="program_understand" value="4" required /> やや理解できる</label>
+          <label><input type="radio" name="program_understand" value="5" required /> とても理解できる</label>
+        </div>
+        <div class="error-msg">※ 選択してください。</div>
+    </div>
+
+    <div class="card question-card">
+        <div class="q-title">
+          <span>難しい・分かりにくいと感じた点があれば教えてください</span>
+        </div>
+        <textarea name="free_comment" placeholder="自由にお書きください（任意）"></textarea>
+    </div>
+
+
+    <div class="card material-card">
+        <span class="material-badge">コード比較</span>
         <div class="material-title">リストから最大値を探すプログラム</div>
         <div class="q-desc">
           以下の2つのコード（左：日本語構文、右：英語構文）を見比べて、次の設問にお答えください。
@@ -334,15 +390,29 @@ max.println;</pre>
            ========================================= -->
       <div class="card question-card">
         <div class="q-title">
-          <span>上記のコード比較1について、日本語構文から英語構文への移行イメージは湧きましたか？</span>
+          <span>日本語構文と英語構文どちらの方がわかりやすいですか?</span>
           <span class="req-badge">必須</span>
         </div>
         <div class="options">
-          <label><input type="radio" name="code1_transition" value="5" required /> とてもイメージしやすかった</label>
-          <label><input type="radio" name="code1_transition" value="4" required /> ややイメージしやすかった</label>
-          <label><input type="radio" name="code1_transition" value="3" required /> どちらともいえない</label>
-          <label><input type="radio" name="code1_transition" value="2" required /> やや難しかった</label>
-          <label><input type="radio" name="code1_transition" value="1" required /> 難しかった</label>
+          <label><input type="radio" name="ja_en_compare" value="1" required /> 日本語構文</label>
+          <label><input type="radio" name="ja_en_compare" value="2" required /> 英語構文</label>
+          <label><input type="radio" name="ja_en_compare" value="3" required /> どちらも同じくらい</label>
+          <label><input type="radio" name="ja_en_compare" value="4" required /> どちらも分かりにくい</label>
+        </div>
+        <div class="error-msg">※ 選択してください。</div>
+      </div>
+
+      <div class="card question-card">
+        <div class="q-title">
+          <span>日本語構文と英語構文を見比べて、構文は似ていると思いますか?</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="ja_en_similar" value="1" required /> 全く似ていない</label>
+          <label><input type="radio" name="ja_en_similar" value="2" required /> あまり似ていない</label>
+          <label><input type="radio" name="ja_en_similar" value="3" required /> どちらともいえない</label>
+          <label><input type="radio" name="ja_en_similar" value="4" required /> やや似ている</label>
+          <label><input type="radio" name="ja_en_similar" value="5" required /> とても似ている</label>
         </div>
         <div class="error-msg">※ 選択してください。</div>
       </div>
@@ -352,13 +422,14 @@ max.println;</pre>
            ========================================= -->
       <div class="card question-card">
         <div class="q-title">
-          <span>上記の英語構文（右側）のうち、日本語構文との対応が特に分かりやすかった部分はどれですか？（複数選択可）</span>
+          <span>構文の対応関係が特にわかりやすかった要素はどれですか?</span>
         </div>
         <div class="options">
-          <label><input type="checkbox" name="code1_good_parts" value="var_decl" /> 変数・型の宣言（<code>list: List&lt;Integer&gt;</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="loop" /> 繰り返し処理（<code>list.each [ ... ]</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="if" /> 条件分岐（<code>if (max &lt; elem) [ ... ]</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="println" /> 出力処理（<code>max.println</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="var_decl" /> 変数と型の宣言（<code>最大値: 整数型</code>と<code>max: Integer</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="block" /> ブロックの囲み（<code>『 ... 』</code>と<code>[ ... ]</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="if" /> 条件分岐（<code>もし (数字 &lt; 0) なら</code><code>if (max &lt; elem)</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="loop" /> 繰り返し（<code>リストを走査</code>と<code>list.each</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="println" /> 文の終わり（<code>。</code>>と<code>;</code>）</label>
         </div>
       </div>
 
@@ -367,49 +438,17 @@ max.println;</pre>
            ========================================= -->
       <div class="card question-card">
         <div class="q-title">
-          <span>上記のコード比較1を見て、分かりにくいと感じた記号や書き方があれば教えてください</span>
-        </div>
-        <textarea name="code1_comment" placeholder="例: 『』と[]の対応、argの書き方など（任意）"></textarea>
-      </div>
-
-      <!-- =========================================
-           設問4：常に表示されるが、Q1で「ない(no)」を選んだときだけ必須になる
-           ========================================= -->
-      <div class="card question-card" data-required-if="experience=no">
-        <div class="q-title">
-          <span>Q4. 日本語構文（.jje）は直感的に理解できましたか？</span>
+          <span>日本語構文を学んだ後に、スムーズに英語構文を理解できそうですか?</span>
           <span class="req-badge">必須</span>
         </div>
-        <div class="options">
-          <label><input type="radio" name="ja_readability" value="5" /> とても理解しやすかった</label>
-          <label><input type="radio" name="ja_readability" value="4" /> やや理解しやすかった</label>
-          <label><input type="radio" name="ja_readability" value="3" /> どちらともいえない</label>
-          <label><input type="radio" name="ja_readability" value="2" /> やや難しかった</label>
-          <label><input type="radio" name="ja_readability" value="1" /> 難しかった</label>
+         <div class="options">
+          <label><input type="radio" name="seemless" value="1" /> 全く理解できそうにない</label>
+          <label><input type="radio" name="seemless" value="2" /> あまり理解できそうにない</label>
+          <label><input type="radio" name="seemless" value="3" /> どちらともいえない</label>
+          <label><input type="radio" name="seemless" value="4" /> やや理解できそう</label>
+          <label><input type="radio" name="seemless" value="5" /> とても理解できそう</label>
         </div>
-        <div class="error-msg">※ プログラミング未経験の方は回答が必須です。</div>
-      </div>
-
-      <!-- =========================================
-           設問5：Q4で「2」または「1」（難しかった）を選んだときだけ表示＆必須
-           ========================================= -->
-      <div class="card question-card" data-show-if="ja_readability=1,2">
-        <div class="q-title">
-          <span>Q5. どの部分が難しい・分かりにくいと感じましたか？</span>
-          <span class="req-badge">必須</span>
-        </div>
-        <textarea name="hard_point" placeholder="例: 型の書き方、記号の使い方など"></textarea>
-        <div class="error-msg">※ 「難しかった」を選択した場合は理由の入力が必須です。</div>
-      </div>
-
-      <!-- =========================================
-           設問6：任意の自由記述
-           ========================================= -->
-      <div class="card question-card">
-        <div class="q-title">
-          <span>Q6. その他、感想や改善点があればご自由にお書きください</span>
-        </div>
-        <textarea name="free_comment" placeholder="自由にお書きください（任意）"></textarea>
+        <div class="error-msg">* 選択が必要です。</div>
       </div>
 
       <button type="submit" id="submit-btn" class="submit-btn">回答を送信する</button>
@@ -419,6 +458,7 @@ max.println;</pre>
     <div id="done-box" class="card done-box">
       <h2>ご回答ありがとうございました！</h2>
       <p style="color:var(--muted); margin-bottom:24px;">アンケート内容が正常に送信されました。</p>
+      <h4>この言語についてもっと詳しく知りたい方は体験サイトへ移動してください。<br>体験した方へのアンケートもあるため、お時間に余裕があればご協力お願いします。</h4>
       <a class="js-site-link site-link-btn" href="./index.html">JapEng 体験サイトへ移動する →</a>
       <p style="color:var(--muted); font-size:12.5px; margin-top:12px;">
         ※ 体験サイトは画面構成上、PCブラウザでの操作を推奨しています。
