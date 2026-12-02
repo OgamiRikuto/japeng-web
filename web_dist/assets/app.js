@@ -148,14 +148,29 @@ function renderMarkdownToHtml(md, isNested = false) {
           .map((l) => l.replace(/^>[ \t]?/, ""))
           .join("\n");
 
-        const trimmed = innerMd.trim();
-        const isWarn = trimmed.startsWith("**注意") || trimmed.startsWith("**警告");
-        const innerHtml = renderMarkdownToHtml(innerMd, true);
+        const linesInQuote = innerMd.split("\n");
+        const firstLine = linesInQuote[0].trim();
+        const colMatch = firstLine.match(/^\*\*コラム[：:]\s*(.+?)\*\*$/);
 
         const idx = quoteBlocks.length;
-        quoteBlocks.push(
-          `<div class="callout ${isWarn ? "callout-warn" : "callout-tip"}">${innerHtml}</div>`
-        );
+        if (colMatch) {
+          const colTitle = colMatch[1].trim();
+          const bodyMd = linesInQuote.slice(1).join("\n").trim();
+          const innerHtml = renderMarkdownToHtml(bodyMd, true);
+          quoteBlocks.push(
+            `<details class="column-box">` +
+            `<summary><span class="column-badge">コラム</span><span class="column-title">${formatInline(colTitle)}</span></summary>` +
+            `<div class="column-body">${innerHtml}</div>` +
+            `</details>`
+          );
+        } else {
+          const trimmed = innerMd.trim();
+          const isWarn = trimmed.startsWith("**注意") || trimmed.startsWith("**警告");
+          const innerHtml = renderMarkdownToHtml(innerMd, true);
+          quoteBlocks.push(
+            `<div class="callout ${isWarn ? "callout-warn" : "callout-tip"}">${innerHtml}</div>`
+          );
+        }
         return `\n\x00QBLOCK${idx}\x00\n`;
       });
 
@@ -220,9 +235,32 @@ function renderMarkdownToHtml(md, isNested = false) {
     const title = parts.slice(1).join(" ") || defaultTitle;
 
     const cleanCode = code.replace(/\n$/, "");
+    const idx = codeBlocks.length;
+
+    // 日英バイリンガル区切り（---jje / ---ja / ---je / ---en）の判定
+    const dualMatch = !isSyntax && cleanCode.match(/^\s*---\s*(jje|ja|je|en)\s*$/im);
+    if (dualMatch) {
+      const splitIndex = dualMatch.index;
+      const firstCode = cleanCode.slice(0, splitIndex).replace(/\n$/, "");
+      const secondCode = cleanCode.slice(splitIndex + dualMatch[0].length).replace(/^\n/, "");
+
+      const secondRaw = dualMatch[1].toLowerCase();
+      const secondLang = (secondRaw === "en" || secondRaw === "je") ? "en" : "ja";
+
+      const jaCode = lang === "ja" ? firstCode : secondCode;
+      const enCode = lang === "en" ? firstCode : secondCode;
+
+      codeBlocks.push(
+        `<div class="code-sample is-dual" data-lang="${lang}" data-runnable="${isRunnable}" data-title="${escapeHtml(title)}">` +
+        `<pre class="code-pane${lang === "ja" ? "" : " is-hidden"}" data-pane-lang="ja"><code>${escapeHtml(jaCode)}</code></pre>` +
+        `<pre class="code-pane${lang === "en" ? "" : " is-hidden"}" data-pane-lang="en"><code>${escapeHtml(enCode)}</code></pre>` +
+        `</div>`
+      );
+      return `\n\x00CBLOCK${idx}\x00\n`;
+    }
+
     const renderedCode = isSyntax ? formatSyntaxCode(cleanCode) : escapeHtml(cleanCode);
 
-    const idx = codeBlocks.length;
     codeBlocks.push(
       `<div class="code-sample${isSyntax ? " is-syntax" : ""}" data-lang="${lang}" data-runnable="${isRunnable}" data-title="${escapeHtml(title)}">` +
       `<pre><code>${renderedCode}</code></pre>` +
@@ -523,11 +561,8 @@ function updateTocQuizIndicators() {
 
 function attachSampleButtons() {
   guideContent.querySelectorAll(".code-sample").forEach((box) => {
-    const codeEl = box.querySelector("code");
-    if (!codeEl) return;
-
+    const isDual = box.classList.contains("is-dual");
     const title = box.dataset.title || "サンプルコード";
-    const lang = box.dataset.lang || "ja";
     const isRunnable = box.dataset.runnable === "true";
 
     const bar = document.createElement("div");
@@ -535,6 +570,50 @@ function attachSampleButtons() {
 
     const titleSpan = document.createElement("span");
     titleSpan.textContent = title;
+    bar.appendChild(titleSpan);
+
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "code-bar-actions";
+
+    // 日英切り替えスイッチ（.is-dual のときのみ表示）
+    if (isDual) {
+      const switchWrap = document.createElement("div");
+      switchWrap.className = "code-lang-switch";
+
+      const panes = box.querySelectorAll(".code-pane");
+      const btns = [
+        { lang: "ja", label: "日本語" },
+        { lang: "en", label: "English" }
+      ].map(({ lang, label }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "code-lang-btn" + (box.dataset.lang === lang ? " is-active" : "");
+        btn.textContent = label;
+        btn.addEventListener("click", () => {
+          box.dataset.lang = lang;
+          switchWrap.querySelectorAll(".code-lang-btn").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          panes.forEach((p) => {
+            p.classList.toggle("is-hidden", p.dataset.paneLang !== lang);
+          });
+        });
+        switchWrap.appendChild(btn);
+        return btn;
+      });
+
+      actionsDiv.appendChild(switchWrap);
+    }
+
+    // 現在表示中の <code> 要素を取得するヘルパー
+    function getActiveCodeEl() {
+      if (isDual) {
+        return box.querySelector(`.code-pane[data-pane-lang="${box.dataset.lang}"] code`);
+      }
+      return box.querySelector("code");
+    }
+
+    const initialCodeEl = getActiveCodeEl();
+    if (!initialCodeEl) return;
 
     const actionBtn = document.createElement("button");
     actionBtn.type = "button";
@@ -543,11 +622,15 @@ function attachSampleButtons() {
     if (isRunnable) {
       actionBtn.textContent = "エディタに送る ▶";
       actionBtn.addEventListener("click", () => {
+        const activeCodeEl = getActiveCodeEl();
+        if (!activeCodeEl) return;
+
+        const currentLang = box.dataset.lang || "ja";
         activeQuiz = null;
-        editor.value = codeEl.textContent.trim();
+        editor.value = activeCodeEl.textContent.trim();
         updateLineNumbers();
 
-        const radioVal = lang === "en" ? "0" : "1";
+        const radioVal = currentLang === "en" ? "0" : "1";
         const radio = document.querySelector(`input[name="lang"][value="${radioVal}"]`);
         if (radio) radio.checked = true;
 
@@ -561,14 +644,16 @@ function attachSampleButtons() {
     } else {
       actionBtn.textContent = "コピー";
       actionBtn.addEventListener("click", () => {
-        navigator.clipboard.writeText(codeEl.textContent.trim());
+        const activeCodeEl = getActiveCodeEl();
+        if (!activeCodeEl) return;
+        navigator.clipboard.writeText(activeCodeEl.textContent.trim());
         actionBtn.textContent = "コピー完了 ✓";
         setTimeout(() => (actionBtn.textContent = "コピー"), 1500);
       });
     }
 
-    bar.appendChild(titleSpan);
-    bar.appendChild(actionBtn);
+    actionsDiv.appendChild(actionBtn);
+    bar.appendChild(actionsDiv);
     box.insertBefore(bar, box.firstChild);
   });
 }
