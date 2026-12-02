@@ -203,16 +203,14 @@ age: Integer = 20;
 条件式が`true`の間、処理を繰り返します。
 ```syntax
 repeat (*boolean*) [
-    arg *カウンタ変数*: Integer;
     *処理*
 ];
 ```
-定数回ループと同様に、省略可能なカウンタ変数を定義できます。
+定数回ループとは異なりカウンタ変数は定義できないため、必要に応じてループの外で宣言した変数を更新します。
 ```je 条件付きループの例
 count: Integer = 1;
 repeat (count <= 3) [
-    arg i: Integer;
-    "index={i}, count={count}".println;
+    "count={count}".println;
     count += 1;
 ];
 ```
