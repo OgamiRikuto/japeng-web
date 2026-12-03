@@ -12,12 +12,6 @@ JapEng は、日本語と英語のどちらでも同じ構文構造で書ける�
 "Hello".print;
 "World".print;
 ```
-```quiz 練習1: 文字列表示
-@lang: en
-@expect: Hello JapEng
-Hello JapEngと改行付きで出力してください
----
-```
 
 
 # 第2章: 変数宣言と代入
@@ -57,13 +51,6 @@ str: String; str.println;
 bool: Boolean; bool.println;
 arr: List<Integer>; arr.println;
 dec: Decimal; dec.println;
-```
-```quiz 練習2 変数宣言
-@lang: en
-@expect: 0\n0
-@hint: IntegerとFloatを代入なしで宣言して出力してみよう。
-整数と小数の初期値を自分で確認しよう。
----
 ```
 > **ポイント:** リストのリテラルは`L[]`で記述します。
 > ```je リストの初期化
@@ -174,14 +161,6 @@ else [
     "可".println;
 ];
 ```
-```quiz 練習3: 条件分岐
-@lang: en
-@expect: 成人
-@hint: age >= 20 のときに "成人".println; を実行しよう。
-変数 age が20以上なら「成人」、そうでなければ「未成年」と改行付きで出力してください。
----
-age: Integer = 20;
-```
 
 # 第5章: 繰り返し
 ## 5.1 定数回ループ
@@ -254,13 +233,6 @@ fruits.each [
     i.println;
 ];
 ```
-```quiz 練習4: 定数回ループ
-@lang: en
-@expect: 0\n1\n2
-@hint: 3.repeat [ arg i: Integer; i.println; ]; のように書いてみよう。
-repeatを使って 0, 1, 2 を1行ずつ順番に出力してください。
----
-```
 
 # 第6章: 関数
 ## 6.1 関数定義
@@ -317,18 +289,7 @@ add: Function = [
 result: Integer = add(10, 20);
 result.println;
 ```
-```quiz 練習5: 関数の呼び出し
-@lang: en
-@expect: 15
-@hint: add(7, 8) の結果を println で出力しよう。
-2つの整数を足す関数 add を呼び出して、7 と 8 の合計を出力してください。
----
-add: Function = [
-    arg rhs: Integer, lhs: Integer;
-    ret Integer;
-    return rhs + lhs;
-];
-```
+
 ## 6.4 デフォルト引数
 引数にはデフォルトの値を設定でき、関数呼び出し時にはその値を使用する際、引数を省略できるようになります。
 ```syntax
@@ -338,8 +299,7 @@ add: Function = [
 ];
 ```
 > **注意:** 引数を複数書く場合、デフォルト引数は**必ず右側から**順に書きます。左側にデフォルト引数があり、右側に通常の引数がある書き方はエラーになります。
-> ```je
-> // エラーになる例
+> ```je エラーになる例
 > fn: Function = [
 >     arg x: Integer = 1, y: Integer;
 > ];

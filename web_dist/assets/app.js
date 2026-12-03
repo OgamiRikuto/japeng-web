@@ -33,6 +33,7 @@ let stdinBytes = new Uint8Array(0);
 let stdinPos = 0;
 let stdoutDecoder = new TextDecoder("utf-8", { stream: true });
 let stderrDecoder = new TextDecoder("utf-8", { stream: true });
+let stderrLineBuf = "";
 
 function setStdinText(text) {
   const normalized = text ? (text.endsWith("\n") ? text : text + "\n") : "";
@@ -1042,6 +1043,7 @@ async function executeCode() {
   lastStdoutRaw = "";
   stdoutDecoder = new TextDecoder("utf-8", { stream: true });
   stderrDecoder = new TextDecoder("utf-8", { stream: true });
+  stderrLineBuf = "";
   setStdinText(stdinInput ? stdinInput.value : "");
   setStatus("実行中...");
 
@@ -1071,7 +1073,12 @@ async function executeCode() {
               function (charCode) {
                 if (charCode === null || charCode === undefined) return;
                 const ch = stderrDecoder.decode(new Uint8Array([charCode]), { stream: true });
-                if (ch) appendRawOutput(ch, true);
+                if (!ch) return;
+                stderrLineBuf += ch;
+                if (ch.includes("\n")) {
+                  appendRawOutput(stderrLineBuf, true);
+                  stderrLineBuf = "";
+                }
               }
             );
           }
@@ -1091,7 +1098,11 @@ async function executeCode() {
     const remOut = stdoutDecoder.decode();
     if (remOut) appendRawOutput(remOut, false);
     const remErr = stderrDecoder.decode();
-    if (remErr) appendRawOutput(remErr, true);
+    stderrLineBuf += remErr;
+    if (stderrLineBuf) {
+      appendRawOutput(stderrLineBuf, true);
+      stderrLineBuf = "";
+    }
   } catch (err) {
     if (err && typeof err.status === "number") {
       exitCode = err.status;

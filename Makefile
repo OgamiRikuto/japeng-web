@@ -1,7 +1,7 @@
 CORE_DIR  = ../japeng
 EMCC     ?= emcc
 
-EMCFLAGS  = -Wall -O2 \
+EMCFLAGS  = -Wall -O2\
             -I$(CORE_DIR)/common/include \
             -I$(CORE_DIR)/compiler/include \
             -I$(CORE_DIR)/compiler/parser/include \

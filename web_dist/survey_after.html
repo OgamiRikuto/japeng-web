@@ -260,6 +260,11 @@
     const savedAccessKey = urlParams.get("key") || localStorage.getItem("japeng_access_key") || "";
     if (savedAccessKey) {
       localStorage.setItem("japeng_access_key", savedAccessKey);
+    } else {
+        const warn = document.createElement("div");
+        warn.style.cssText = "background:#fef2f2; border:2px solid #dc2626; color:#991b1b; padding:14px 16px; border-radius:8px; margin-bottom:16px; font-weight:700; font-size:14px; line-height:1.6;";
+        warn.innerHTML = "⚠️ 配布されたQRコードまたは専用URL以外からアクセスされているため、このままではアンケートを送信できません。<br>お手数ですが、配布されたQRコード・URLからアクセスし直してください。";
+        document.querySelector(".container")?.prepend(warn);
     }
 
     function getFieldValues(name) {
