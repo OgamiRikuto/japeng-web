@@ -213,17 +213,55 @@
         <div class="error-msg">※ 1つ以上選択してください。</div>
       </div>
 
+      <!-- =========================================
+           経験者：日本語構文（exp-ja）を選んだ人向け
+           ========================================= -->
+      <div class="card question-card" data-show-if="tried_courses=exp-ja" data-required-if="tried_courses=exp-ja">
+        <div class="q-title">
+          <span>日本語構文の書きやすさや直感性はいかがでしたか？</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="exp_ja_usability" value="1" /> 違和感があった・書きにくかった</label>
+          <label><input type="radio" name="exp_ja_usability" value="2" /> やや違和感があった・書きにくかった</label>
+          <label><input type="radio" name="exp_ja_usability" value="3" /> どちらともいえない</label>
+          <label><input type="radio" name="exp_ja_usability" value="4" /> やや書きやすかった</label>
+          <label><input type="radio" name="exp_ja_usability" value="5" /> とても書きやすかった・直感的だった</label>
+        </div>
+        <textarea name="exp_ja_comment" placeholder="日本語構文で良かった点や違和感があった点があればお書きください（任意）" style="margin-top:10px;"></textarea>
+        <div class="error-msg">※ 選択してください。</div>
+      </div>
+
+      <!-- =========================================
+           経験者：日英バイリンガル（exp-dual）を選んだ人向け
+           ========================================= -->
+      <div class="card question-card" data-show-if="tried_courses=exp-dual" data-required-if="tried_courses=exp-dual">
+        <div class="q-title">
+          <span>日英比較を通じて、日本語構文から英語構文への対応理解・移行はしやすいと感じましたか？</span>
+          <span class="req-badge">必須</span>
+        </div>
+        <div class="options">
+          <label><input type="radio" name="exp_dual_transfer" value="1" /> 移行しにくいと感じた</label>
+          <label><input type="radio" name="exp_dual_transfer" value="2" /> やや移行しにくいと感じた</label>
+          <label><input type="radio" name="exp_dual_transfer" value="3" /> どちらともいえない</label>
+          <label><input type="radio" name="exp_dual_transfer" value="4" /> やや移行しやすいと感じた</label>
+          <label><input type="radio" name="exp_dual_transfer" value="5" /> とても移行しやすいと感じた（学習転移に有効だと思う）</label>
+        </div>
+        <textarea name="exp_dual_comment" placeholder="日英の対応関係や学習転移について感じたことがあればお書きください（任意）" style="margin-top:10px;"></textarea>
+        <div class="error-msg">※ 選択してください。</div>
+      </div>
+
       <div class="card question-card">
         <div class="q-title">
           <span>実際にコードを書いて実行してみた感想・使いやすさはいかがでしたか？</span>
           <span class="req-badge">必須</span>
         </div>
         <div class="options">
-          <label><input type="radio" name="site_usability" value="5" required /> とても使いやすかった</label>
-          <label><input type="radio" name="site_usability" value="4" required /> やや使いやすかった</label>
-          <label><input type="radio" name="site_usability" value="3" required /> どちらともいえない</label>
-          <label><input type="radio" name="site_usability" value="2" required /> やや使いにくかった</label>
           <label><input type="radio" name="site_usability" value="1" required /> 使いにくかった</label>
+          <label><input type="radio" name="site_usability" value="2" required /> やや使いにくかった</label>
+          <label><input type="radio" name="site_usability" value="3" required /> どちらともいえない</label>
+          <label><input type="radio" name="site_usability" value="4" required /> やや使いやすかった</label>
+          <label><input type="radio" name="site_usability" value="5" required /> とても使いやすかった</label>
         </div>
         <div class="error-msg">※ 選択してください。</div>
       </div>
@@ -233,6 +271,17 @@
           <span>体験サイトや JapEng の言語機能について、感想や改善点があればご自由にお書きください</span>
         </div>
         <textarea name="free_comment" placeholder="自由にお書きください（任意）"></textarea>
+      </div>
+
+      <div class="card question-card">
+        <div class="q-title">
+          <span>JapEngを実際に使用して作ったプログラムを宜しければ見せてください</span>
+        </div>
+        <textarea
+          name="free_program"
+          placeholder="プレイグラウンドで書いたコードを貼り付けてください（任意）"
+          style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 160px;"
+        ></textarea>
       </div>
 
       <button type="submit" id="submit-btn" class="submit-btn">回答を送信する</button>

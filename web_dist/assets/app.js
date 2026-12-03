@@ -48,6 +48,49 @@ function getStorageKey(type) {
   return `japeng_${type}_${currentCourseId}`;
 }
 
+function saveEditorState() {
+  try {
+    localStorage.setItem("japeng_editor_code", editor.value);
+    const checkedLang = document.querySelector('input[name="lang"]:checked');
+    if (checkedLang) {
+      localStorage.setItem("japeng_editor_lang", checkedLang.value);
+    }
+    if (stdinInput) {
+      localStorage.setItem("japeng_editor_stdin", stdinInput.value);
+    }
+  } catch (_) {}
+}
+
+function restoreEditorState() {
+  try {
+    const savedCode = localStorage.getItem("japeng_editor_code");
+    if (savedCode === null) return false;
+
+    editor.value = savedCode;
+    updateLineNumbers();
+
+    const savedLang = localStorage.getItem("japeng_editor_lang");
+    if (savedLang) {
+      const radio = document.querySelector(`input[name="lang"][value="${savedLang}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    const savedStdin = localStorage.getItem("japeng_editor_stdin");
+    if (stdinInput && savedStdin !== null) {
+      stdinInput.value = savedStdin;
+    }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function isDefaultSampleCode(text) {
+  const trimmed = (text || "").trim();
+  if (!trimmed) return true;
+  return Object.values(COURSES).some((c) => c.sample.trim() === trimmed);
+}
+
 function saveClosedChapters() {
   const closedIndices = [];
   guideContent.querySelectorAll(".chapter").forEach((el, idx) => {
@@ -634,6 +677,7 @@ function attachSampleButtons() {
         const radioVal = currentLang === "en" ? "0" : "1";
         const radio = document.querySelector(`input[name="lang"][value="${radioVal}"]`);
         if (radio) radio.checked = true;
+        saveEditorState();
 
         if (workspace.dataset.mode === "guide") {
           setViewMode("split");
@@ -717,6 +761,7 @@ function attachQuizCards() {
       const radioVal = lang === "en" ? "0" : "1";
       const radio = document.querySelector(`input[name="lang"][value="${radioVal}"]`);
       if (radio) radio.checked = true;
+      saveEditorState();
 
       if (workspace.dataset.mode === "guide") setViewMode("split");
       paneEditor.classList.remove("is-collapsed");
@@ -860,10 +905,13 @@ async function selectCourse(courseId, updateUrl = true) {
     guidePaneTitle.textContent = config.title;
   }
 
-  const radio = document.querySelector(`input[name="lang"][value="${config.lang}"]`);
-  if (radio) radio.checked = true;
-  editor.value = config.sample;
-  updateLineNumbers();
+  const restored = !updateUrl && restoreEditorState();
+  if (!restored && isDefaultSampleCode(editor.value)) {
+    const radio = document.querySelector(`input[name="lang"][value="${config.lang}"]`);
+    if (radio) radio.checked = true;
+    editor.value = config.sample;
+    updateLineNumbers();
+  }
   output.innerHTML = "";
   setStatus("待機中");
 
@@ -990,10 +1038,19 @@ function updateLineNumbers() {
   lineNumbers.textContent = nums;
 }
 
-editor.addEventListener("input", updateLineNumbers);
+editor.addEventListener("input", () => {
+  updateLineNumbers();
+  saveEditorState();
+});
 editor.addEventListener("scroll", () => {
   lineNumbers.scrollTop = editor.scrollTop;
 });
+document.querySelectorAll('input[name="lang"]').forEach((radio) => {
+  radio.addEventListener("change", saveEditorState);
+});
+if (stdinInput) {
+  stdinInput.addEventListener("input", saveEditorState);
+}
 
 editor.addEventListener("keydown", (e) => {
   if (e.key === "Tab") {
@@ -1003,6 +1060,7 @@ editor.addEventListener("keydown", (e) => {
     editor.value = editor.value.substring(0, start) + "    " + editor.value.substring(end);
     editor.selectionStart = editor.selectionEnd = start + 4;
     updateLineNumbers();
+    saveEditorState();
   }
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
     e.preventDefault();
@@ -1130,6 +1188,7 @@ clearBtn.addEventListener("click", () => {
   if (stdinInput) stdinInput.value = "";
   output.innerHTML = "";
   updateLineNumbers();
+  saveEditorState();
   setStatus("待機中");
 });
 
