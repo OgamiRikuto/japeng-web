@@ -423,16 +423,16 @@ max.println;</pre>
       <div class="card question-card">
         <div class="q-title">
           <span>構文の対応関係が特にわかりやすかった要素はどれですか?</span>
-          <span class="req_badge">必須</span>
+          <span class="req-badge">必須</span>
         </div>
         <div class="options">
-          <label><input type="checkbox" name="code1_good_parts" value="var_decl" /> 変数と型の宣言（<code>最大値: 整数型</code>と<code>max: Integer</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="block" /> ブロックの囲み（<code>『 ... 』</code>と<code>[ ... ]</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="if" /> 条件分岐（<code>もし (数字 &lt; 0) なら</code><code>if (max &lt; elem)</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="loop" /> 繰り返し（<code>リストを走査</code>と<code>list.each</code>）</label>
-          <label><input type="checkbox" name="code1_good_parts" value="println" /> 文の終わり（<code>。</code>>と<code>;</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="var_decl" required /> 変数と型の宣言（<code>最大値: 整数型</code>と<code>max: Integer</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="block" required /> ブロックの囲み（<code>『 ... 』</code>と<code>[ ... ]</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="if" required /> 条件分岐（<code>もし (数字 &lt; 0) なら</code>と<code>if (max &lt; elem)</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="loop" required /> 繰り返し（<code>リストを走査</code>と<code>list.each</code>）</label>
+          <label><input type="checkbox" name="code1_good_parts" value="println" required /> 文の終わり（<code>。</code>と<code>;</code>）</label>
         </div>
-        <div class="error-msg">* 選択してください。</div>
+        <div class="error-msg">※ 選択してください。</div>
       </div>
 
       <!-- =========================================
@@ -443,14 +443,14 @@ max.println;</pre>
           <span>初学者が日本語構文を学んだ後に、英語構文に移行するのは容易だと思いますか?</span>
           <span class="req-badge">必須</span>
         </div>
-         <div class="options">
-          <label><input type="radio" name="seemless" value="1" /> 全く容易ではない</label>
-          <label><input type="radio" name="seemless" value="2" /> あまり容易ではない</label>
-          <label><input type="radio" name="seemless" value="3" /> どちらともいえない</label>
-          <label><input type="radio" name="seemless" value="4" /> やや容易</label>
-          <label><input type="radio" name="seemless" value="5" /> とても容易</label>
+        <div class="options">
+          <label><input type="radio" name="seemless" value="1" required /> 全く容易ではない</label>
+          <label><input type="radio" name="seemless" value="2" required /> あまり容易ではない</label>
+          <label><input type="radio" name="seemless" value="3" required /> どちらともいえない</label>
+          <label><input type="radio" name="seemless" value="4" required /> やや容易</label>
+          <label><input type="radio" name="seemless" value="5" required /> とても容易</label>
         </div>
-        <div class="error-msg">* 選択してください。</div>
+        <div class="error-msg">※ 選択してください。</div>
       </div>
 
       <button type="submit" id="submit-btn" class="submit-btn">回答を送信する</button>
